@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+
+    <div ng-controller="ctrl">
+        <h2>Enter 1st Number : </h2>
+        <input type="number" ng-model="num1" placeholder="Enter 1st number" required>
+
+        <select ng-model="operator">
+            <option value="+">Add</option>
+            <option value="-">Sub</option>
+            <option value="*">Mul</option>
+            <option value="/">Div</option>
+        </select>
+        <h2>Enter 2nd Number : </h2>
+        <input type="number" ng-model="num2" placeholder="Enter 2nd number" required>
+        <button ng-click="sum()">Submit</button>
+        <h1 ng-show="result !== undefined">Result : {{result}}</h1>
+    </div>
+
+
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.result = ""
+                $scope.sum = function () {
+                    if ($scope.operator) {
+                        switch ($scope.operator) {
+                            case '+':
+                                $scope.result = $scope.num1 + $scope.num2;
+                                break;
+                            case '-':
+                                $scope.result = $scope.num1 - $scope.num2;
+                                break;
+                            case '*':
+                                $scope.result = $scope.num1 * $scope.num2;
+                                break;
+                            case '/':
+                                ($scope.num2 !== 0) ? $scope.result = $scope.num1 / $scope.num2 : $scope.result = "Cant divide by 0"
+                                break;
+                            default:
+                                break;
+                        }
+                    } else {
+                        $scope.result = "Select Operator first";
+                    }
+                    
+
+
+                    // if ($scope.num2 === 0) {
+                    //                 $scope.result = "Cant divide by 0"
+                    //             } else {
+                    //                 $scope.result = $scope.num1 / $scope.num2;
+                    //             }
+                    $scope.num1 = ""
+                    $scope.num2 = ""
+                }
+            })
+    </script>
+</body>
+
+</html>

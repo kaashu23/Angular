@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <table>
+            <thead>
+                <th>Employee name</th>
+                <th>Employee Salary</th>
+            </thead>
+            <tbody>
+                <tr ng-repeat="emp in employees | orderBy : sortoption">
+                    <td>{{emp.name}}</td>
+                    <td>{{emp.salary}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button ng-click="sortBy('name')">Sort By name</button>
+        <button ng-click="sortBy('salary')">Sort by Salary</button>
+    </div>
+    <script>
+        angular.module('app', []).controller('ctrl', function ($scope) {
+
+            $scope.employees = [
+                { name: 'Kashish', salary: 20000 },
+                { name: 'Rahul', salary: 30000 },
+                { name: 'Amit', salary: 25000 },
+                { name: 'Neha', salary: 40000 },
+                { name: 'Priya', salary: 22000 },
+                { name: 'Rohan', salary: 28000 },
+                { name: 'Sneha', salary: 35000 },
+                { name: 'Arjun', salary: 27000 },
+                { name: 'Pooja', salary: 32000 },
+                { name: 'Vikas', salary: 26000 }
+            ]
+            $scope.sortoption = 'name'
+
+            $scope.sortBy = function (col) {
+                $scope.sortoption = col
+            }
+
+        })
+    </script>
+</body>
+
+</html>

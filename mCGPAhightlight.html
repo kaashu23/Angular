@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html ng-app="app">
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+    <style>
+        .fail {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body ng-controller="ctrl">
+
+    <h2>Student List</h2>
+
+    <ul>
+        <li ng-repeat="s in students" ng-class="{'fail': s.cgpa < 5}">
+            {{s.name}} - {{s.cgpa}}
+        </li>
+    </ul>
+
+    <h3>Failed Count: {{students.filter(s => s.cgpa < 5).length}}</h3>
+
+    <script>
+        angular.module('app', []).controller('ctrl', function ($scope) {
+
+            $scope.students = [
+                { name: "Rahul", cgpa: 7 },
+                { name: "Amit", cgpa: 4 },
+                { name: "Neha", cgpa: 8 },
+                { name: "Priya", cgpa: 3 }
+            ];
+
+        });
+    </script>
+
+</body>
+</html>

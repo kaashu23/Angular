@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Converter</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+</head>
+
+<body ng-controller="ctrl">
+
+    <h2>Currency Converter</h2>
+
+    <!-- Input -->
+    <input type="number" ng-model="currency" placeholder="Enter Amount">
+
+    <!-- Dropdown -->
+    <select ng-model="option">
+        <option value="">Select Currency</option>
+        <option value="inr">INR</option>
+        <option value="usd">USD</option>
+        <option value="eur">EUR</option>
+    </select>
+
+    <!-- Button -->
+    <button ng-click="submit()">Convert</button>
+
+    <!-- Result -->
+    <h2 ng-if="result !== undefined">
+        Result in INR: {{result}}
+    </h2>
+
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+
+                $scope.submit = function () {
+
+                    let amount = $scope.currency;
+                    let opt = $scope.option;
+
+                    if (!amount || !opt) {
+                        alert("Enter amount and select currency");
+                        return;
+                    }
+
+                    if (opt == 'inr') {
+                        $scope.result = amount;
+                    }
+                    else if (opt == 'usd') {
+                        $scope.result = amount * 83; // USD → INR
+                    }
+                    else if (opt == 'eur') {
+                        $scope.result = amount * 90; // EUR → INR
+                    }
+                };
+
+            });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <h2>Enter Password : </h2>
+        <input type="{{inputType}}" ng-model="password">
+        <button ng-click="change()">
+            {{visibleType}}
+        </button>
+
+
+    </div>
+    <script>
+        angular.module('app', []).controller('ctrl', function ($scope) {
+
+            $scope.inputType = 'password'
+            $scope.visibleType = 'show'
+
+            $scope.change = function(){
+                if($scope.inputType == 'password'){
+                    $scope.inputType = 'text'
+                    $scope.visibleType = 'Hide'
+                }else{
+                    $scope.inputType = 'password'
+                    $scope.visibleType = 'Show'
+                }
+            }
+        })
+    </script>
+</body>
+
+</html>

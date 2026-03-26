@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <h3>Enter Name : </h3>
+        <input type="text" ng-model="name">
+        <h3>Enter Email : </h3>
+        <input type="email" ng-model="email">
+        <h3>Select rating : </h3>
+        <select ng-model="rate">
+            <option value="">Select</option>  
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+
+        <button ng-click="submit()">Submit</button>
+
+
+        <h1>{{result}}</h1>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+
+                $scope.submit = function () {
+                    if (!$scope.name) {
+                        $scope.result = 'Enter name !'
+                    }else if (!$scope.email){
+                        $scope.result = 'Enter Email !'
+                    }else if (!$scope.rate){
+                        $scope.result = 'Enter rating !'
+                    }else{
+                        $scope.result = 'Form Submitted Successfully !!!'
+                    }
+                }
+            })
+    </script>
+</body>
+
+</html>

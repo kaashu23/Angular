@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scope & RootScope</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+</head>
+
+<body ng-controller="ctrl">
+
+    <h2>RootScope Color: {{$root.color}}</h2>
+    <h2>Controller Color: {{Color}}</h2>
+
+    <script>
+        angular.module('app', []).run(function($rootScope){
+            $rootScope.color = "Red";   // global variable
+        });
+
+        angular.module('app').controller('ctrl', function ($scope, $rootScope) {
+
+            $scope.Color = 'orange' // accessing rootScope in controller
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+    <style>
+        td,
+        th {
+            padding: 10px;
+            border: 1px solid;
+        }
+    </style>
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+
+        <h4>Enter Name : </h4>
+        <input type="text" ng-model="name">
+        <h4>Enter Age : </h4>
+        <input type="text" ng-model="age">
+        <h4>Enter Phone : </h4>
+        <input type="text" ng-model="phone">
+        <h4>Enter Email : </h4>
+        <input type="text" ng-model="email">
+        <button ng-click="submit()">Submit</button>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="user in users">
+                    <td>{{user.name}}</td>
+                    <td>{{user.age}}</td>
+                    <td>{{user.phone}}</td>
+                    <td>{{user.email}}</td>
+                    <td>
+                        <button ng-click="editTask($index)">Edit</button>
+                        <button ng-click="deleteTask($index)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.users = [
+                    { name: 'kashish', age: '21', phone: '8080299491', email: 'kashish@gmail.com' },
+                    { name: 'kashish', age: '21', phone: '8080299491', email: 'kashish@gmail.com' }
+                ]
+
+                $scope.submit = function () {
+                    if ($scope.name && $scope.age && $scope.phone && $scope.email) {
+                        $scope.users.push({
+                            name: $scope.name,
+                            age: $scope.age,
+                            phone: $scope.phone,
+                            email: $scope.email
+                        })
+                    }
+                }
+
+                $scope.editTask = function ($index) {
+                    let uname = prompt("Enter Name : ")
+                    let uage = prompt("Enter Age : ")
+                    let uphone = prompt("Enter Phone : ")
+                    let uemail = prompt("Enter Email : ")
+
+                    if (uname && uage && uphone && uemail) {
+                        let updatedUser = { name: uname, age: uage, phone: uphone, email: uemail }
+                        $scope.users.splice($index, 1,updatedUser)
+                    }
+                }
+
+                $scope.deleteTask = function ($index) {
+                    $scope.users.splice($index, 1)
+                }
+
+
+            })
+    </script>
+</body>
+
+</html>

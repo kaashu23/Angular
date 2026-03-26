@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <h2>Enter number to calculate factorial and cube : </h2>
+        <input type="number" ng-model="num">
+        <button ng-click="show()">Calculate</button>
+        <h2>Factorial is : {{fact}}</h2>
+        <h2>Cube is : {{cube}}</h2>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.show = function () {
+                    let n = $scope.num
+                    let fact = 1
+                    if ($scope.num == null) {
+                        $scope.fact = "Enter valid number"
+                    } else {
+                        for (let i = 1; i <= n; i++) {
+                            fact = fact * i;
+                        }
+                        $scope.fact = fact
+
+                        $scope.cube = $scope.num * $scope.num * $scope.num;
+                    }
+                }
+            })
+    </script>
+</body>
+
+</html>

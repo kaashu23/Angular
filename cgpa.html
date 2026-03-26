@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <h2>Entyer student name : </h2>
+        <input type="text" ng-model="name">
+
+        <h2>Entyer student cgpa : </h2>
+        <input type="number" ng-model="cgpa" min="1" max="10">
+
+        <button ng-click="submit()">Submit</button>
+
+        <h2>Students and their cgpa</h2>
+        <ul>
+            <li ng-repeat="student in students">
+                Name : {{student.name}}      cgpa : {{student.cgpa}}
+            </li>
+        </ul>
+
+    </div>
+
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.students = []
+                $scope.submit = function () {
+                    if ($scope.name && $scope.cgpa) {
+                        $scope.students.push({ name: $scope.name, cgpa: $scope.cgpa })
+
+                        $scope.name = ""
+                        $scope.cgpa = ""
+                    }
+                }
+            })
+    </script>
+</body>
+
+</html>

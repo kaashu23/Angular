@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+
+        <input type="text" ng-model="c">
+        <button ng-click="submit()">Add Course</button>
+
+        <table>
+            <thead>
+                <th>Courses</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                <tr ng-repeat="course in courses">
+                    <td>{{course}}</td>
+                    <td>
+                        <button ng-click="delete($index)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Total Courses : {{courses.length}}</h2>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.courses = [
+                    'DSA',
+                    'Java',
+                    'C#'
+                ]
+
+                $scope.submit = function(){
+                    if($scope.c){
+                        $scope.courses.push($scope.c)
+                        $scope.c = ''
+                    }
+                }
+
+                $scope.delete = function($index){
+                    $scope.courses.splice($index,1)
+                }
+            })
+
+    </script>
+</body>
+
+</html>

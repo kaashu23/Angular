@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+
+        <ul>
+            <li ng-repeat="item in list">{{item}} <button ng-click="remove($index)">Remove</button></li>
+        </ul>
+
+
+        <input type="text" ng-model="newItem" placeholder="add Items">
+        <button ng-click="addItem()">Add Item</button>
+
+    </div>
+
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.list = ['kashish', 'mau', 'kalu']
+
+                $scope.addItem = function () {
+                    if($scope.newItem){
+                        $scope.list.push($scope.newItem)
+                        $scope.newItem = ""
+                    }
+                }
+
+                $scope.remove = function(index){
+                    $scope.list.splice(index,1)
+                }
+
+            });
+    </script>
+</body>
+
+</html>

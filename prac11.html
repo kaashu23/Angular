@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+
+        <h3>Enter name : </h3>
+        <input type="text" ng-model="ename">
+        <h3>Enter Salery : </h3>
+        <input type="number" ng-model="esalary">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="empl in employees | filter : {name : ename , salary : esalary}">
+                    <td>{{empl.name}}</td>
+                    <td>{{empl.salary}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.employees = [
+                    {
+                        name: 'kashish',
+                        salary: '25000'
+                    },
+                    {
+                        name: 'Swashish',
+                        salary: '30000'
+                    }
+                ]
+            })
+    </script>
+</body>
+
+</html>

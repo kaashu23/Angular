@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.0/angular.min.js"></script>
+
+    <title>Document</title>
+</head>
+
+<body>
+    <div ng-controller="ctrl">
+        <textarea ng-model="text"></textarea>
+
+        <h2>Words : {{words()}}</h2>
+        <h2>Characters : {{text.length}}</h2>
+    </div>
+    <script>
+        angular.module('app', [])
+            .controller('ctrl', function ($scope) {
+                $scope.text = ''
+                $scope.words = function () {
+                    var t = $scope.text.trim()
+                    return t === '' ? 0 : t.split(/\s+/).length
+                }
+            })
+    </script>
+</body>
+
+</html>
